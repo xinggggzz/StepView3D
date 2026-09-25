@@ -1,0 +1,66 @@
+{
+  "name": "stepview-3d",
+  "version": "1.0.0",
+  "description": "轻量便携式3D图纸查看器 (STEP/STP/STL/OBJ)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "bundle": "esbuild app.js --bundle --outfile=bundle.js --format=iife --platform=browser",
+    "dist": "npm run bundle && electron-builder"
+  },
+  "build": {
+    "appId": "com.stepview3d.app",
+    "productName": "StepView 3D",
+    "directories": {
+      "output": "installer"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "bundle.js",
+      "icon.png",
+      "libs/**/*",
+      "examples/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "StepView3D_3D图纸查看器_安装包.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "StepView 3D 图纸查看器",
+      "runAfterFinish": true
+    }
+  },
+  "keywords": [
+    "cad",
+    "step",
+    "stp",
+    "viewer",
+    "3d"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "occt-import-js": "^0.0.23",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "electron": "^44.4.3",
+    "electron-builder": "^26.15.3",
+    "electron-packager": "^17.1.2",
+    "esbuild": "^0.28.2"
+  }
+}
